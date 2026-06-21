@@ -62,6 +62,14 @@ a **measured** per-chain sweep cut is a real, immediate, GPU-measured absolute e
 zero quality cost (and a proportional model-audited chip reduction). Answered by **measurement (a
 brute-force ablation), not by the wiki formula** — see `../phase2/exp1-ising-sweep-ablation/`.
 
+> **ANSWERED — YES, ~2× over-provisioned** (exp1, 2026-06-21; `conjectured`-measured, blind-verified).
+> Parity floor (per-chain final-energy mean within baseline σ AND best within ±0.5%, matched-seed, on 42 +
+> held-out {1,7}): **std `steps=1000` / hard `steps=2000`, `c = 2.00×`** both settings. **STD = STRONG
+> PASS** (P2.1 `≤1000` + P2.2); **HARD = ≥2× cut**. Monotone degradation, no cliff. Energy at the floor:
+> chip 81.8→40.9 nJ (std) / 163.6→81.8 nJ (hard) and idealised GPU 19.7→9.83 / 39.3→19.7 mJ — **2.00×
+> exact** (K-linear); **measured GPU 1.93× / 1.94×** (649→336 J / 1298→669 J; overhead floor, re-benchmarked
+> per config, *not* `648/c`). Extends the algorithmic factor; ratio-invariant (does not widen chip-vs-GPU).
+
 ---
 
 ## Framing (what bridges literally per-rung, what only by analogy)
@@ -91,7 +99,7 @@ empirical residue (the ablation) is split out below; it is **not** a surviving b
 
 | # | Candidate | Wiki quantity | Claimed → corrected | Killer fact (verified) |
 |---|-----------|---------------|---------------------|------------------------|
-| 1 | **ising-sweep-ablation** | ESS | literal/solid → **analogy/conjectured** | Category error: Ising is SA→argmin (`ising_model.py:322` `n_samples=1`; `ising_main.py:175` argmin) — no averaging window for ESS. **BUT** salvageable residue = brute-force sweep cut → **top pick** (recast as a *measured ablation*, not an ESS prediction). |
+| 1 | **ising-sweep-ablation** | ESS | literal/solid → **analogy/conjectured** | Category error: Ising is SA→argmin (`ising_model.py:322` `n_samples=1`; `ising_main.py:175` argmin) — no averaging window for ESS. **BUT** salvageable residue = brute-force sweep cut → **top pick** (recast as a *measured ablation*, not an ESS prediction). **RUN → exp1 (2026-06-21): ~2× over-provisioned, parity floor 1000 std / 2000 hard, `c=2.00×` all seeds; STD strong pass, HARD ≥2× cut; chip/idealised-GPU halve (exact), measured GPU 1.93×/1.94×.** |
 | 2 | budget-three-factor | budget-starvation | literal/solid → analogy/conjectured | Same category error: `n_samples=10` are *changing-target annealing rungs*, not geometric burn-in. **Fold into #1** as a per-rung allocation axis. |
 | 3 | schedule-gap-tuned | schedule | literal/conjectured → analogy | "Schedule" is not a wiki object; cited `../../experiments/exp18-pt-replica-feasibility/`,`exp19-hotter-top-first/` are PT-ladder placement (don't transfer to a single chain); needs a codon `γ(β)` measurement that doesn't exist; DWE is engineered P-independent + GC-smooth (Supp Note 1, S21). `../../experiments/exp5-gap-vs-multimodality/` shows `γ_eff` collapsing 1–2 orders at β≥2 but on a **bipartite RBM, not codon**, and "NOT PASSED (strict); mechanism confirmed". **Defer** (blocked on a measurement). |
 | 4 | cluster-wall-ising | cluster-moves | literal/conjectured → **not a wiki quantity** | DWE per-position chains are tiny (avg **2.47 spins**/pos, `claims-ledger.md`; K_max=6); a within-position O(K²)→O(K) wall-move *heuristically* caps at **~3.5× avg** (heuristic from the chain length, **not** a verified bound); the 2000× Potts-vs-Ising *sweep* gap is *global* L=1273 cost, not intra-position diffusion; Wolff/SW is sequential + needs host round-trips → not a TSU primitive. (No cluster impl in the repo/thrml; only a literature ref in `../upstream/ising/potts_to_ising.md`.) |
@@ -133,7 +141,9 @@ empirical residue (the ablation) is split out below; it is **not** a surviving b
 1. **`ising-sweep-ablation` (recast)** → `../phase2/exp1-ising-sweep-ablation/`. Brute-force
    `--steps_per_sample` down-sweep on the Ising/DWE path; parity = a **contemporaneous in-harness**
    2000/4000-sweep baseline (rep2 as cross-check), confirmed on held-out seeds. *Not* an ESS prediction.
-   Cheapest, most energy-bearing, lowest-risk test of the one genuine open question. **← run first.**
+   Cheapest, most energy-bearing, lowest-risk test of the one genuine open question. **✓ DONE
+   (2026-06-21):** ~2× over-provisioned (floor 1000 std / 2000 hard, `c=2.00×`, all seeds; STD strong
+   pass, HARD ≥2× cut) — see [`report`](../phase2/exp1-ising-sweep-ablation/report.md).
 2. **`budget-three-factor`** — same `K`-linear lever at finer granularity (per-rung B-vs-K split).
    **Fold into #1** as a secondary non-uniform per-rung allocation axis; do not run separately.
 3. **`schedule-gap-tuned`** — overhead-free rewire, but **blocked** on a codon `γ(β)`/specific-heat

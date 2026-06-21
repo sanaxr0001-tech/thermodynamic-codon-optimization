@@ -149,3 +149,34 @@ that **moves no tag** (R6≥3 gives 2.12× and passes → "R≥3 loses" is not a
 (1.70/3.61%) does **not** diagnose sampler metastability; Ising-vs-Potts idealised-FLOP gap ≈ **1.5×10³**
 (2e9/1.3e6), distinct from the ~100× chip-energy ratio (82/0.84 nJ); measured-GPU energy must be
 **re-benchmarked** per config (no 648/c extrapolation).
+
+## 2026-06-21 — Phase 2 exp1 RAN: Ising sweep-budget ablation → ~2× OVER-PROVISIONED
+
+**Op.** EXPERIMENT — ran the frozen `phase2/exp1-ising-sweep-ablation/` (zero-compute → smoke → GPU). GPU
+restored on the RTX 4060 Laptop via a bundled-CUDA `LD_LIBRARY_PATH` shim (`harness/gpu_env.sh`) — the
+cuda12 plugin's cuSPARSE check fails against system CUDA 13.2 and silently falls back to CPU without it.
+
+**Result (`conjectured`-measured, by analogy — NOT an ESS=γK/2 validation, NOT `solid`).** The paper's
+hand-set Ising/DWE `steps_per_sample` (2000 std / 4000 hard) is **~2× over-provisioned** at the Table-2
+parity band. Parity floor (per-chain final-energy mean within baseline σ AND best within ±0.5%, matched
+per-seed, on seed 42 + held-out {1,7}): **std `steps=1000` / hard `steps=2000`, `c = 2.00×` both.**
+**STD = STRONG PASS** (P2.1 `≤1000` + P2.2); **HARD = ≥2× cut** (1000 fails on the mean gate, all seeds —
+the narrowest call). Contemporaneous matched-seed baselines reproduce rep2 (243.0±0.85 / 452.8±1.1) to
+±0.02. Degradation strictly monotone (no hard-cliff). 33 grid runs (512 ch) + 11 timing configs + 5 smoke.
+
+**Energy.** Chip `K·N·E_cell` and idealised-GPU (FLOPs/peak·TDP) **halve exactly** at the floor (std
+81.8→40.9 nJ / 19.7→9.83 mJ; hard 163.6→81.8 nJ / 39.3→19.7 mJ — K-linear). **Measured GPU 1.93× / 1.94×**
+(std 649→336 J; hard 1298→669 J; wall×140 W, re-benchmarked per config, *not* 648/c — overhead floor:
+naive 648/2 under-counts by 3.6%). std@2000 measured 4.637 s/649 J cross-checks rep3's 4.63 s/648 J.
+Ratio-invariant (P0.3, bit-identical at every c) → **extends the algorithmic factor, does not widen the
+chip-vs-GPU ratio.** Chip stays `[model-audited]` (E_cell from DTM arXiv:2510.23972; no codon TSU).
+
+**Verification.** Blind-recomputed by 3 independent adversarial verifiers (parity / energy / discipline,
+workflow `wf_cbec55cf-3d1`), bypassing `summarize_sweep.py` — **0 fundamental issues**, GO. 3 minor nits
+folded into the report (std SeqScorer==best rises +0.25–0.46% at floor → surfaced not buried; `2.00×` is
+the chip/algorithmic axis not measured-GPU; hard 1000→2000 is the tightest boundary).
+
+**Honesty bound.** Bounds the **tested grid**, not the budget in general (SA need not be monotone in
+sweeps; here it was). Files: `phase2/exp1-ising-sweep-ablation/report.md` (NEW) + `harness/*` (NEW;
+`runs/` gitignored), `synthesis/claims-ledger.md` (Phase-2 row), `synthesis/codon-wiki-bridge.md`
+(candidate #1 + surviving-result + ranked-plan #1), this log.

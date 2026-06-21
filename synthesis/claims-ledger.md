@@ -47,6 +47,30 @@ reproduction — and cannot be — is the thermodynamic-chip energy, which is an
 
 ---
 
+## Phase-2 progress — measured ablations (downstream of the wiki bridge)
+
+Phase-2 applies the wiki machinery to the codon sampler **by analogy only** (optimization at fixed
+weights, not EBM/DTM training). These are **original measured findings**, not paper-claim reproductions,
+so they carry the wiki's `conjectured` tag (analogy to the mixing/budget machinery) and are recorded here
+as *measured ablations* — never `solid`, never an `ESS = γK/2` validation.
+
+| Item | Tag | Evidence |
+|------|-----|----------|
+| **Ising/DWE sweep-budget ~2× over-provisioned** | **`conjectured` (measured, by analogy)** | exp1 (`../phase2/exp1-ising-sweep-ablation/report.md`): per-chain final-energy parity floor `steps_per_sample = 1000` std / `2000` hard, `c = 2.00×`, on seed 42 **and** held-out {1,7}; contemporaneous matched-seed baselines reproduce rep2 (243.0±0.85 / 452.8±1.1) to ±0.02. **STD STRONG PASS** (P2.1 `≤1000` + P2.2); **HARD ≥2× cut**. Blind-verified by 3 adversarial recomputes (0 fundamental issues). |
+
+- **What it means:** the paper's hand-set 2000 (std) / 4000 (hard) Gibbs sweeps-per-rung is ~2×
+  over-provisioned at the Table-2 parity band. A 2× per-chain cut **halves** the Ising absolute energy on
+  the K-linear axes (chip 81.8→40.9 nJ std / 163.6→81.8 nJ hard; idealised GPU 19.7→9.83 mJ / 39.3→19.7 mJ)
+  and gives a **measured** ~1.93× / 1.94× GPU-energy cut (overhead floor; re-benchmarked per config, never
+  `648/c`). This **extends the algorithmic factor**; it does **not** widen the chip-vs-GPU ratio
+  (ratio-invariance, P0.3 — bit-identical at every `c`).
+- **Scope / honesty:** Ising is SA→`argmin` (no averaging window ⇒ ESS does not apply); the chip energy is
+  `[model-audited]` (E_cell from DTM arXiv:2510.23972, no codon TSU exists). SeqScorer at the std floor
+  rises +0.25–0.46% (= the P2.1 ±0.5% best-quantity it passes) — surfaced, not buried. Bounds the **tested
+  grid**, not the budget in general (SA need not be monotone in sweeps; here it was).
+
+---
+
 ## Claim A — Optimization-quality parity  *(Table 2; empirically reproducible)*
 
 > All three methods (Potts, Ising/DWE, GA) reach comparable scores under both weight settings, within
