@@ -1,0 +1,51 @@
+# CLAUDE.md — Codon Optimization sub-project
+
+**This file defers to the root [`../CLAUDE.md`](../CLAUDE.md).** Everything there (claim-status
+discipline, append-only `log.md`, immutable `raw/`, **no `Co-Authored-By` trailer**, one-way
+cross-references) applies here. Below are only the codon-specific additions.
+
+## What this sub-project is
+
+A **downstream child** of the Thermodynamic-Trainability wiki: it replicates and audits
+arXiv:2606.17327 (codon optimization on thermodynamic hardware), then (Phase 2, deferred) applies the
+wiki's machinery to the codon sampler. It is **optimization/sampling at fixed weights**, not EBM/DTM
+*training* — so the wiki's `Q` spine applies only by analogy.
+
+## One-way cross-references (the binding rule)
+
+- This sub-project may reference the wiki's `../synthesis/`, `../experiments/`, `../03-literature/`
+  freely (downstream → upstream).
+- **Never add a reference to `codon-optimization/` from any wiki-root file** (index.md, the spine,
+  parent-bridges, etc.). The wiki root does not know this child exists. Same discipline the wiki keeps
+  toward its own parents.
+
+## `upstream/` is third-party and gitignored
+
+- `upstream/` is a clone of `codon_opt` @ `7c77179…` — **never edit it**, **never commit it** (its
+  `qodon/` GA baseline is **GPL-v3**; the clone is gitignored). To reproduce, re-clone at that SHA.
+- Our own code lives in `harness/`. Wrappers *call* upstream modules; they do not modify them.
+
+## Replication-status tags (the downstream analogue)
+
+Defined in [`synthesis/claims-ledger.md`](synthesis/claims-ledger.md):
+`[paper-claim]` → `[reproduced]` (matched a pre-committed tolerance on our hardware; cite a `repN/report.md`)
+/ `[model-audited]` (rests on a model we can't measure — e.g. the TSU energy; never upgraded to
+`[reproduced]`) / `[discrepant]`·`[partial]` (mismatch — **surface it, don't bury it**).
+
+## Experiment convention (mirrors `../experiments/README.md`)
+
+Per `replication/repN-*/`: a **`pre-commitment.md`** (predictions + pass criteria, written *before* the
+run) and a **`report.md`** (claim-precision: empirically-measured vs formula/arithmetic-confirmed; matched
+pre-commitment?). Tier order: **zero-compute → smoke → GPU**. A verdict that moves a ledger tag to
+`[reproduced]` must cite the pre-commitment criterion + the report result, then append to `log.md`.
+
+## Key replication gotchas (from the upstream code map — see log.md Phase 0)
+
+1. **Table 2 "score" = qodon `SeqScorer`**, not the sampler's optimization energy; capture it via
+   `script_utils.compute_qodon_score` (it is only in `run_log_*.txt`, not `results.json`).
+2. **Paper configs ≠ CLI/README defaults.** Use Tables S4–S6 explicitly: Potts `n_samples=10,
+   steps_per_sample=1, η=1.0`; Ising `n_samples=10, steps_per_sample=2000(std)/4000(hard), η=0.9,
+   n_const_P_steps=5`; set every β/P/weight flag. `--seq spike_protein` selects the full L=1273.
+3. **N=3,147 is sequence-derived** — verify the logged `n_total_spins`.
+4. **Energy/FLOP accounting** exists only in `qodon/fast_ga/energy_comparison.py` (hardcoded); the paper's
+   Table 3 is partly computed outside the repo. rep3 rebuilds it transparently.
