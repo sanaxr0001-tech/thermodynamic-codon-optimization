@@ -30,10 +30,13 @@ analogy** ([`../../synthesis/codon-wiki-bridge.md`](../../synthesis/codon-wiki-b
 
 ## BASELINE (re-run CONTEMPORANEOUSLY in THIS harness, both settings — do not cross-compare to a separate run)
 
-Run `--steps_per_sample 2000` (std) / `4000` (hard) in the same harness/seed/env as the sweep, so the
-parity band is internally consistent (controls for harness/JIT/driver drift). rep2 is the **cross-check
-target only**: Ising std 243.01 ± 0.84 / best 240.54 at 2e4; Ising hard 452.83 ± 1.09 / best 449.17 at 4e4.
-The **contemporaneous baseline's** per-chain final-energy mean/best (not rep2's) define the parity targets.
+Run `--steps_per_sample 2000` (std) / `4000` (hard) in the same harness/env as the sweep, so the parity
+band is internally consistent (controls for harness/JIT/driver drift). **Matched-seed requirement:** run
+the baseline at **every evaluated seed** (42 for discovery, plus held-out 1 and 7), so each candidate is
+judged per-seed against a baseline at the *same* seed — not against a single-seed or rep2 number. rep2 is
+the **cross-check target only**: Ising std 243.01 ± 0.84 / best 240.54 at 2e4; Ising hard 452.83 ± 1.09 /
+best 449.17 at 4e4. The **contemporaneous baseline's** per-chain final-energy mean/best (not rep2's) define
+the parity targets.
 
 ## METRIC
 
@@ -50,8 +53,11 @@ The **contemporaneous baseline's** per-chain final-energy mean/best (not rep2's)
 
 ## TIER 0 — zero-compute (arithmetic; free)
 
-- **P0.1** Re-derive `E` linear in `K`: std 2e4·3147·1.3fJ = 81.8 nJ; hard 4e4·3147·1.3fJ = 163.6 nJ (= rep3).
-- **P0.2** Saving map: cut factor `c` → chip 81.8/c nJ, idealised GPU ~20/c mJ, both settings.
+- **P0.1** Re-derive `E` linear in `K`: **std** 2e4·3147·1.3fJ = 81.8 nJ (matches rep3, which audits std
+  only, `../../replication/rep3-energy-audit/energy_audit.py:10`); **hard** 4e4·3147·1.3fJ = 163.6 nJ (a
+  **new derivation** extending the same model — *not* in rep3).
+- **P0.2** Saving map: cut factor `c` → **std** chip 81.8/c nJ, idealised GPU ~20/c mJ; **hard** chip
+  163.6/c nJ, idealised GPU **~40/c mJ** (K=4e4, double std).
 - **P0.3** Ratio-invariance: EXACT for chip + idealised-FLOP GPU (both K-linear) → that ratio UNCHANGED by
   `c`; NOT exact for measured GPU (overhead floor), and chip is per-single-chain vs 512-chain GPU
   (normalize before any ratio claim). Win is absolute-energy only (extends the 4,600× algorithmic factor;
@@ -61,8 +67,10 @@ The **contemporaneous baseline's** per-chain final-energy mean/best (not rep2's)
 ## TIER 1 — smoke (CPU; minutes)
 
 - std, `--n_chains 32 --seed 42`, sweep `--steps_per_sample` in {2000, 1000, 500, 250, 125}.
-- **P1.1** Monotonicity: mean final energy non-increasing-then-flat as sweeps rise. **HALT** if energy
-  diverges at low sweeps (adaptive-GC instability risk, Supp Note 4).
+- **P1.1** Energy-vs-sweeps curve: log mean final energy across the sweep grid. SA outcomes **need not be
+  monotone** in sweep count — record any non-monotonicity or low-sweep divergence as a **diagnostic for
+  follow-up**, do **not** auto-HALT on it and do **not** attribute a cause from this run alone (HALT only on
+  a clearly broken run: NaN/inf or no convergence output).
 - **P1.2** Harness wiring: each run logs `n_total_spins=3147` + `final_energy_{mean,std,best}`; SeqScorer
   captured.
 
@@ -77,9 +85,10 @@ The **contemporaneous baseline's** per-chain final-energy mean/best (not rep2's)
   42 AND held-out seeds {1, 7}.
 - **P2.2 (SeqScorer cross-check):** at that minimum, the selected-chain SeqScorer does not regress vs the
   contemporaneous baseline (separate std / hard expectations).
-- **P2.3 (energy win):** report realized cut factor `c` with (i) chip 81.8/c nJ and idealised GPU ~20/c mJ
-  (K-linear, model/arithmetic); (ii) MEASURED GPU wall·TDP **re-benchmarked at each config** (not 648/c);
-  (iii) any chip-vs-GPU ratio claim only after normalizing per-single-chain chip to 512-chain GPU timing.
+- **P2.3 (energy win):** report realized cut factor `c` with (i) chip + idealised GPU per setting (std
+  81.8/c nJ, ~20/c mJ; hard 163.6/c nJ, ~40/c mJ — K-linear, model/arithmetic); (ii) MEASURED GPU wall·TDP
+  **re-benchmarked at each config** (not 648/c); (iii) any chip-vs-GPU ratio claim only after normalizing
+  per-single-chain chip to 512-chain GPU timing.
 
 ## WHAT COUNTS AS "BEATS THE PAPER"
 
@@ -90,10 +99,13 @@ The **contemporaneous baseline's** per-chain final-energy mean/best (not rep2's)
   algorithmic factor; does NOT widen the chip-vs-GPU ratio. Tag `conjectured`-measured (analogy); cite this
   P2.1 criterion + report.
 - **Weak pass:** P2.1 holds only for `c < 2×` — log the absolute trim, no headline claim.
-- **Refuted:** mean/best degrade outside the contemporaneous-baseline band for ANY `steps_per_sample <
-  2000` → VALIDATES the paper's hand-set budget (publishable negative). Surface it, do not bury it.
-- **Hard-cliff guard:** a sharp energy cliff in the hard setting = adaptive-GC controller instability
-  (Supp Note 4), record as the binding constraint, NOT metastable trapping.
+- **Refuted (bounded):** **no tested lower configuration passed** P2.1 — i.e. mean/best degrade outside the
+  contemporaneous-baseline band for every tested `steps_per_sample < 2000`. SA is not guaranteed monotone in
+  sweeps and only a grid was tested, so this bounds the **tested grid**, not the budget in general; report it
+  as a useful negative consistent with the paper's hand-set budget. Surface it, do not bury it.
+- **Hard-cliff guard:** record a sharp energy cliff in the hard setting as a **diagnostic** (candidate
+  causes: annealing schedule, adaptive-GC controller [Supp Note 4], RNG); attribute a cause only via a
+  follow-up control, not from this run. Do not pre-label it metastable trapping or controller instability.
 
 ## REUSE / COST LEDGER
 
