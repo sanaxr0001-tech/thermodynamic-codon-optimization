@@ -30,10 +30,13 @@ See [`synthesis/claims-ledger.md`](synthesis/claims-ledger.md) for the itemized 
 - Run upstream `pytest` (DWE round-trip, energy-equivalence, 4-coloring, constraint satisfaction) — `rep0`.
 - Verify N=3,147 is what the code's spike sequence actually yields.
 
-**Out of scope (deferred to Phase 2):** using the wiki's Q / spectral-gap / barrier-conductance /
-parallel-tempering machinery to *analyze* the codon sampler. Scoped only **after** replication
-(`synthesis/codon-wiki-bridge.md` will hold candidates). Also out: production codon-opt extensions (mRNA
-secondary structure, CpG, UTR terms); building real p-dit hardware estimates beyond auditing the paper's.
+**Phase 2 (STARTED 2026-06-21):** using the wiki's Q / spectral-gap / barrier-conductance /
+parallel-tempering machinery to *analyze* the codon sampler. The correlation analysis is filed in
+[`synthesis/codon-wiki-bridge.md`](synthesis/codon-wiki-bridge.md) — finding: no literal/predictive
+wiki→codon bridge survives (Q/ESS is a category error for fixed-weight SA→argmin); the one surviving lever
+is an empirical Ising sweep-budget ablation (`phase2/exp1-ising-sweep-ablation/`, verdict pending the run).
+Still out: production codon-opt extensions (mRNA secondary structure, CpG, UTR terms); building real p-dit
+hardware estimates beyond auditing the paper's.
 
 ## Relation to the wiki (one-way, downstream)
 

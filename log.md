@@ -118,3 +118,34 @@ TSU advantage: TSU(82 nJ) vs our Ising(648 J) ≈ **7.9×10⁹×** (top of the 1
 model-grounded (honest projection, never run on a TSU); GC-stability + DWE + N=3147 reproduced; one minor
 bounded discrepancy (GA spike residue 717 V/F). Phase-2 bridge candidates stubbed in
 `synthesis/codon-wiki-bridge.md` (deferred — decide which to pursue).
+
+## 2026-06-21 — Phase 2 started: codon↔wiki correlation analysis
+
+**Op.** Answered the Phase-2 question (can a Gibbs-family algorithm change, guided by the wiki machinery,
+reach paper-quality at lower energy than the paper claims?). Built from a 22-agent analysis (extract codon
+paper math + codon code ground-truth + wiki machinery + wiki experiment findings → 8-candidate correlation
+map → two adversarial lenses/candidate → rank), then re-verified each load-bearing number against source
+files.
+
+**Files touched.** `synthesis/codon-wiki-bridge.md` (STUB → full Phase-2 correlation analysis);
+`phase2/exp1-ising-sweep-ablation/pre-commitment.md` (new); `00-codon-context.md` (Phase-2 scope:
+deferred → started); this log.
+
+**Key finding.** All 8 *literal/predictive* wiki→codon bridges refuted (`pt-ising-hard` untested-on-codon
+/ deferred, **not** energy-refuted). The `Q`/ESS transfer is a **category error** for fixed-weight
+SA→argmin optimization (`ising_model.py:322` `n_samples=1`; `ising_main.py:175` argmin) — no estimator, no
+averaging window, no training gradient; mixing/gap/barrier machinery transfers only **per frozen rung**
+(full run is time-inhomogeneous + adaptive-GC state-dependent). The chip-vs-GPU **10⁵–10⁹× ratio is
+K-invariant** (exact for chip + idealised-FLOP; measured GPU carries a non-K-linear overhead floor). The
+**only surviving lever** is an independent **empirical Ising sweep-budget ablation** (is the hand-set
+2000/4000 sweeps/step over-provisioned vs an in-harness parity band?) — energy is linear in K, so a verified
+cut is a real absolute-energy win on the GPU now + a proportional model-audited chip win, at zero quality
+cost; it does **not** widen the ratio. Filed as `phase2/exp1-ising-sweep-ablation/` (tier zero-compute →
+smoke → GPU; held-out seeds {1,7} required for any strong-pass). Verdict pending the run.
+
+**Corrections caught in review (verified against files).** best-of-512 is **1.02%/0.81%** below the mean
+(240.54/243.01, 449.17/452.83), not 0.26% (=hard chain CoV); exp14's 2.42× is compute-normalized small-RBM
+that **moves no tag** (R6≥3 gives 2.12× and passes → "R≥3 loses" is not a theorem); cross-method spread
+(1.70/3.61%) does **not** diagnose sampler metastability; Ising-vs-Potts idealised-FLOP gap ≈ **1.5×10³**
+(2e9/1.3e6), distinct from the ~100× chip-energy ratio (82/0.84 nJ); measured-GPU energy must be
+**re-benchmarked** per config (no 648/c extrapolation).
