@@ -3,8 +3,7 @@
 A **downstream child** of the parent methodology project (now a separate **external** project — this
 sub-project was extracted to its own repo on 2026-07-05). It replicates and
 audits **Jelinčič & Walker, *Energy-efficient Codon Optimization on Thermodynamic Hardware*
-(arXiv:2606.17327v1)**, then — Phase 2, deferred — uses the parent project's own methodology to analyze the codon
-sampler.
+(arXiv:2606.17327v1)**.
 
 ## Start here
 
@@ -32,8 +31,7 @@ codon-optimization/
 ├── harness/                OUR code: thin run wrappers, energy-audit, plotting (+ tests/)
 ├── replication/            rep0..rep4 (pre-commitment.md + report.md each)
 └── synthesis/
-    ├── claims-ledger.md    paper claims → status tags
-    └── codon-bridge.md  (Phase-2 stub) candidate uses of the parent project's methodology
+    └── claims-ledger.md    paper claims → status tags
 ```
 
 ## Provenance
