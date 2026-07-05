@@ -1,6 +1,8 @@
 # Codon Optimization — replication & analysis sub-project
 
-A **downstream child** of the Thermodynamic-Trainability wiki (this repo's root). It replicates and
+A **downstream child** of the Thermodynamic-Trainability wiki (now an **external** wiki — this
+sub-project was extracted to its own repo on 2026-07-05; see the standalone-repo note in
+[`CLAUDE.md`](CLAUDE.md)). It replicates and
 audits **Jelinčič & Walker, *Energy-efficient Codon Optimization on Thermodynamic Hardware*
 (arXiv:2606.17327v1)**, then — Phase 2, deferred — uses the wiki's own machinery to analyze the codon
 sampler.

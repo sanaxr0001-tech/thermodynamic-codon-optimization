@@ -1,0 +1,41 @@
+# ── Third-party clone — kept OUT of history ──────────────────────────────────
+# upstream/ is a clone of codon_opt @ 7c77179 (its qodon/ GA baseline is GPL-v3).
+# NEVER commit it. Re-obtain via the pinned SHA recorded in raw/README.md.
+upstream/
+
+# Python bytecode caches (created when running harness scripts)
+__pycache__/
+*.pyc
+
+# Local virtualenvs
+.venv*/
+**/.venv*/
+venv/
+
+# Experiment run artifacts — never canonical; provenance lives in report.md / results.json
+**/runs/
+**/logs/
+**/wandb/
+**/*_smoke*.json
+
+# NOTE: raw/ source PDFs ARE committed (self-contained convention; see raw/README.md) —
+# they are deliberately NOT ignored.
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.obsidian/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Claude Code — local permission allowlist (personal) + scratch workspace (ephemeral)
+.claude/settings.local.json
+.claude/scratch/

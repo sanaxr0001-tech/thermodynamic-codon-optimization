@@ -180,3 +180,28 @@ the chip/algorithmic axis not measured-GPU; hard 1000→2000 is the tightest bou
 sweeps; here it was). Files: `phase2/exp1-ising-sweep-ablation/report.md` (NEW) + `harness/*` (NEW;
 `runs/` gitignored), `synthesis/claims-ledger.md` (Phase-2 row), `synthesis/codon-wiki-bridge.md`
 (candidate #1 + surviving-result + ranked-plan #1), this log.
+
+---
+
+## 2026-07-05 — Extracted to standalone repo `thermodynamic-codon-optimization`
+
+**Op: repo extraction + GitHub publish.** Split `codon-optimization/` out of the `thermodynamic-codon`
+monorepo into its own standalone git repo via `git subtree split --prefix=codon-optimization`. The 4
+codon commits are **preserved** (SHAs rewritten to `a178a23…d85428e` from the monorepo's
+`cae4c91…958b546`; pre-extraction SHAs no longer resolve here). Pushed to GitHub
+`sanaxr0001-tech/thermodynamic-codon-optimization` (**public**).
+
+**Third-party safety.** The 5.4 GB GPL-v3 `upstream/` clone (`codon_opt` @ `7c77179`) was **never
+tracked** in the monorepo and did **not** transfer. Added a **repo-local `.gitignore`** (the ignore
+rules previously lived in the monorepo root) guarding `upstream/`, `.venv*/`, `**/runs/`, `**/logs/`,
+`**/wandb/`, `**/*_smoke*.json`, `__pycache__/`, editor/OS files, `.claude/settings.local.json`. Verified
+post-push: 47 tracked files transferred, **0** `upstream/`/venv/pyc leaks, no secrets in tracked files.
+
+**Cross-ref discipline.** The Thermodynamic-Trainability wiki is now **external**. Added a
+**standalone-repo note** to `CLAUDE.md` + `README.md` + the discipline paragraph of
+`synthesis/codon-wiki-bridge.md`: all `../…`/`../../…` links to wiki-root material (`../synthesis/`,
+`../experiments/`, `../03-literature/`, `../log.md`, `../CLAUDE.md`) are now **provenance citations**, not
+navigable paths — mirroring the wiki's own 2026-06-13 extraction from the QML monorepo. Intra-repo links
+still resolve. **No claim-status/replication tags moved; no `raw/` snapshot or prior `log.md` content
+altered** (append-only + immutable-raw discipline preserved). The origin monorepo is left untouched — its
+`codon-optimization/` subtree remains in place.

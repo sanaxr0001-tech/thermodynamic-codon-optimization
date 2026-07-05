@@ -1,8 +1,18 @@
 # CLAUDE.md — Codon Optimization sub-project
 
-**This file defers to the root [`../CLAUDE.md`](../CLAUDE.md).** Everything there (claim-status
-discipline, append-only `log.md`, immutable `raw/`, **no `Co-Authored-By` trailer**, one-way
-cross-references) applies here. Below are only the codon-specific additions.
+> **Standalone-repo note (2026-07-05).** This sub-project was **extracted from the `thermodynamic-codon`
+> monorepo into its own git repo** (`thermodynamic-codon-optimization`) via `git subtree split` — the 4
+> codon commits are preserved. The Thermodynamic-Trainability wiki it descends from is now **external**
+> (it remains in the origin monorepo). Every `../…` / `../../…` link to wiki-root material (`../CLAUDE.md`,
+> `../synthesis/`, `../experiments/`, `../03-literature/`, `../log.md`) is now a **provenance citation**,
+> not a navigable path — the same discipline the wiki itself adopted when it was extracted from the QML
+> monorepo. Intra-repo links (within this repo) still resolve. Pre-extraction commit SHAs cited in
+> prose/`log.md` refer to the origin monorepo's history. `upstream/` (GPL-v3) was never tracked and did
+> not transfer — see the repo-local `.gitignore`.
+
+**This file defers to the (now external) root `../CLAUDE.md` of the Thermodynamic-Trainability wiki.**
+Everything there (claim-status discipline, append-only `log.md`, immutable `raw/`, **no `Co-Authored-By`
+trailer**, one-way cross-references) applies here and is restated in the codon-specific sections below.
 
 ## What this sub-project is
 

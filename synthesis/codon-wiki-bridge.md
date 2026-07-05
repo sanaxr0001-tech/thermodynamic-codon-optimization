@@ -7,7 +7,9 @@ quality at lower energy than the paper claims?* — and ranks the one experiment
 
 **One-way discipline.** This file references the wiki's `../../synthesis/` & `../../experiments/`
 (downstream → upstream) and this sub-project's `../replication/` & `../phase2/`. **No wiki-root file
-references this child** (same discipline the wiki keeps toward its own parents).
+references this child** (same discipline the wiki keeps toward its own parents). *(Post-extraction
+2026-07-05: this project is now a standalone repo, so the `../../` wiki links below are **external
+provenance citations**, not navigable paths — see [`../CLAUDE.md`](../CLAUDE.md).)*
 
 **Method/provenance.** Built from a 22-agent analysis (parallel extraction of the codon paper math, the
 codon *code* ground-truth, the wiki machinery, and the wiki *experiment* findings → an 8-candidate
