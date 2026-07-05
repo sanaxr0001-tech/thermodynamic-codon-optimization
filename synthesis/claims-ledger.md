@@ -1,7 +1,7 @@
 # Claims ledger — what arXiv:2606.17327 asserts, and our verdict
 
 The tracking artifact for Phase-1 replication. Each paper claim gets a **replication-status tag** (the
-downstream analogue of the parent project's claim-status discipline — see root `CLAUDE.md`). Tags grade *our
+downstream analogue of the parent project's claim-status discipline). Tags grade *our
 verification*, not the paper's correctness.
 
 | Tag | Meaning |

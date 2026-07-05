@@ -64,7 +64,7 @@ TASK & ADVERSARIAL CHECKS:
     label: 'verify:discipline',
     prompt: `You are an adversarial verifier of CLAIM-STATUS DISCIPLINE for the Ising sweep-ablation (Phase-2 codon).
 
-FILES: ${EXP}/pre-commitment.md (the binding pre-commitment — HONESTY PREAMBLE, P2.1, P2.2, WHAT COUNTS AS BEATS THE PAPER), ${ROOT}/synthesis/codon-bridge.md (candidate #1 framing), ${ROOT}/synthesis/claims-ledger.md (tag definitions), ${ROOT}/CLAUDE.md and the parent methodology project (claim-status discipline).
+FILES: ${EXP}/pre-commitment.md (the binding pre-commitment — HONESTY PREAMBLE, P2.1, P2.2, WHAT COUNTS AS BEATS THE PAPER), ${ROOT}/synthesis/codon-bridge.md (candidate #1 framing), ${ROOT}/synthesis/claims-ledger.md (tag definitions), and the parent methodology project (claim-status discipline).
 
 TASK & ADVERSARIAL CHECKS:
 1. The pre-commitment's HONESTY PREAMBLE insists this is NOT an ESS=gammaK/2 prediction (Ising is SA->argmin, no averaging window) and that a pass moves only a 'conjectured'-tagged MEASURED claim by ANALOGY, never a 'solid' one. Does the reported STRONG-PASS verdict respect this? Would tagging it [reproduced]-analogy/conjectured-measured (NOT solid, NOT an ESS validation) be correct?

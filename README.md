@@ -1,8 +1,7 @@
 # Codon Optimization — replication & analysis sub-project
 
 A **downstream child** of the parent methodology project (now a separate **external** project — this
-sub-project was extracted to its own repo on 2026-07-05; see the standalone-repo note in
-[`CLAUDE.md`](CLAUDE.md)). It replicates and
+sub-project was extracted to its own repo on 2026-07-05). It replicates and
 audits **Jelinčič & Walker, *Energy-efficient Codon Optimization on Thermodynamic Hardware*
 (arXiv:2606.17327v1)**, then — Phase 2, deferred — uses the parent project's own methodology to analyze the codon
 sampler.
@@ -21,15 +20,13 @@ sampler.
   Potts / Ising-DWE / GA; (B) the 10⁵–10⁹× TSU-vs-GPU energy advantage. We run the released code at
   paper-exact configs on our RTX, and **audit** the energy model (it is an *estimate*, not a measurement).
 - **Isn't:** a fork of the parent project's conventions. It **reuses** them (citing sources by arXiv id, pre-commitment+report
-  experiments, claim-status discipline, append-only `log.md`, no `Co-Authored-By`). See
-  [`CLAUDE.md`](CLAUDE.md).
+  experiments, claim-status discipline, append-only `log.md`, no `Co-Authored-By`).
 
 ## Layout
 
 ```
 codon-optimization/
 ├── 00-codon-context.md     central question + scope
-├── CLAUDE.md               operating rules (defers to root CLAUDE.md)
 ├── log.md                  append-only ops record
 ├── upstream/               GITIGNORED clone of codon_opt @ 7c77179 (GPL-v3 in qodon/; not committed)
 ├── harness/                OUR code: thin run wrappers, energy-audit, plotting (+ tests/)
