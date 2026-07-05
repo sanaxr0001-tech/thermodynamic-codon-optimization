@@ -1,13 +1,13 @@
 # Claims ledger — what arXiv:2606.17327 asserts, and our verdict
 
 The tracking artifact for Phase-1 replication. Each paper claim gets a **replication-status tag** (the
-downstream analogue of the wiki's claim-status discipline — see root `CLAUDE.md`). Tags grade *our
+downstream analogue of the parent project's claim-status discipline — see root `CLAUDE.md`). Tags grade *our
 verification*, not the paper's correctness.
 
 | Tag | Meaning |
 |-----|---------|
 | `[paper-claim]` | as stated in the paper; not yet checked here. |
-| `[reproduced]` | we re-ran on our hardware and matched a **pre-committed** tolerance (cite the `repN/report.md`). The empirical analogue of the wiki's `validated`. |
+| `[reproduced]` | we re-ran on our hardware and matched a **pre-committed** tolerance (cite the `repN/report.md`). The empirical analogue of the parent project's `validated`. |
 | `[model-audited]` | rests on a model/assumption we audited (assumptions named) but **cannot empirically measure here** (no TSU). Never upgraded to `[reproduced]`. |
 | `[discrepant]` / `[partial]` | we checked and found a mismatch or only-partial match — **surfaced, not buried.** |
 
@@ -47,11 +47,11 @@ reproduction — and cannot be — is the thermodynamic-chip energy, which is an
 
 ---
 
-## Phase-2 progress — measured ablations (downstream of the wiki bridge)
+## Phase-2 progress — measured ablations (downstream of the parent project bridge)
 
-Phase-2 applies the wiki machinery to the codon sampler **by analogy only** (optimization at fixed
+Phase-2 applies the parent project's methodology to the codon sampler **by analogy only** (optimization at fixed
 weights, not EBM/DTM training). These are **original measured findings**, not paper-claim reproductions,
-so they carry the wiki's `conjectured` tag (analogy to the mixing/budget machinery) and are recorded here
+so they carry the parent project's `conjectured` tag (analogy to the mixing/budget machinery) and are recorded here
 as *measured ablations* — never `solid`, never an `ESS = γK/2` validation.
 
 | Item | Tag | Evidence |

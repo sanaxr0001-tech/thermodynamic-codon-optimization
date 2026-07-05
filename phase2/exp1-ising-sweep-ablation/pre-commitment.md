@@ -1,6 +1,6 @@
 # EXP-ISING-SWEEP-ABLATION — minimal Ising/DWE sweeps for Table-2 parity (pre-commitment)
 
-> Phase-2 experiment #1. Selected from [`../../synthesis/codon-wiki-bridge.md`](../../synthesis/codon-wiki-bridge.md)
+> Phase-2 experiment #1. Selected from [`../../synthesis/codon-bridge.md`](../../synthesis/codon-bridge.md)
 > (candidate #1, recast). Filed **before** any run, per the sub-project experiment convention.
 
 Tier order: zero-compute (arithmetic) → smoke (CPU) → GPU (512-chain).
@@ -13,9 +13,9 @@ final-energy parity band — and convert any verified per-chain sweep cut into a
 This is **NOT** an `ESS=γK/2` prediction. The Ising run is simulated annealing toward an argmin
 (`best_chain=argmin(final_energies)`, `../../upstream/ising/ising_main.py:175`;
 `SamplingSchedule(... n_samples=1 ...)`, `../../upstream/ising/ising_model.py:322`) — no averaging window,
-no estimator whose variance ESS controls. The wiki mixing/budget machinery transfers to codon **only by
-analogy** ([`../../synthesis/codon-wiki-bridge.md`](../../synthesis/codon-wiki-bridge.md)). So
-`wiki_quantity` = relaxation/burn-in adequacy (analogy), `correlation_type` = analogy, claim-status =
+no estimator whose variance ESS controls. The parent project's mixing/budget machinery transfers to codon **only by
+analogy** ([`../../synthesis/codon-bridge.md`](../../synthesis/codon-bridge.md)). So
+`methodology_quantity` = relaxation/burn-in adequacy (analogy), `correlation_type` = analogy, claim-status =
 `conjectured`. A pass moves only a **conjectured-tagged measured** claim, never a `solid` one.
 
 ## CODON INSTANCE (frozen, paper-exact, from rep2)

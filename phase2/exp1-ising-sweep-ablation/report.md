@@ -10,9 +10,9 @@ sub-linear from a fixed launch/host overhead floor, as pre-committed.
 > **Claim status — `conjectured` (measured, by analogy).** This is **NOT** an `ESS = γK/2` validation: the
 > Ising run is simulated annealing → `argmin` (`upstream/ising/ising_main.py:175`,
 > `ising_model.py:322` `n_samples=1`), with no averaging window for ESS to control. It is a **brute-force
-> measured sweep-budget ablation** of the Ising/DWE path; the wiki mixing/budget machinery transfers only
-> by analogy ([`../../synthesis/codon-wiki-bridge.md`](../../synthesis/codon-wiki-bridge.md) candidate #1).
-> A pass moves only the `conjectured`-tagged *measured* claim — never a `solid` one, and not the wiki's `Q`
+> measured sweep-budget ablation** of the Ising/DWE path; the parent project's mixing/budget methodology transfers only
+> by analogy ([`../../synthesis/codon-bridge.md`](../../synthesis/codon-bridge.md) candidate #1).
+> A pass moves only the `conjectured`-tagged *measured* claim — never a `solid` one, and not the parent project's `Q`
 > spine. All numbers below were **blind-recomputed** by three independent adversarial verifiers (bypassing
 > `harness/summarize_sweep.py`); 0 fundamental issues, 3 minor nits folded in here.
 
@@ -130,5 +130,5 @@ the 2000/4000 hand-set; this is the one genuine open lever the bridge surfaced, 
   method (`measure_gpu.py`). New code = thin sweep loop + per-config timer (no kernel change).
 - Did **not** touch `../../upstream/` (third-party, GPL, gitignored). Run outputs in `runs/` (gitignored);
   harness in `harness/`. 33 grid runs (512 ch) + 11 timing configs + 5 smoke runs.
-- Propagated to: `../../synthesis/claims-ledger.md` (Phase-2 row), `../../synthesis/codon-wiki-bridge.md`
+- Propagated to: `../../synthesis/claims-ledger.md` (Phase-2 row), `../../synthesis/codon-bridge.md`
   (candidate #1 result), `../../log.md`.

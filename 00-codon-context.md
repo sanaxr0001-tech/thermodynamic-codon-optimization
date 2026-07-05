@@ -14,7 +14,7 @@ a measurement).
 1. **Quality parity (Claim A)** — *empirically reproducible.* Run the samplers + GA, compare the qodon
    `SeqScorer` scores. Either the numbers reproduce or they don't.
 2. **Energy advantage (Claim B)** — *a model estimate.* `E_Ising = K·N·E_cell` with `E_cell≈1.3 fJ` from
-   the **DTM paper** (arXiv:2510.23972, App. E — a *parent of this wiki*); GPU = FLOP-count and
+   the **DTM paper** (arXiv:2510.23972, App. E — an *upstream source*); GPU = FLOP-count and
    wall-clock×TDP. "Validating" it means **auditing the model + FLOP counts** and **reproducing the GPU
    wall-clock side on our own RTX**, *not* measuring a TSU (we have none). The honest ceiling for the TSU
    side is `[model-audited]`.
@@ -30,25 +30,25 @@ See [`synthesis/claims-ledger.md`](synthesis/claims-ledger.md) for the itemized 
 - Run upstream `pytest` (DWE round-trip, energy-equivalence, 4-coloring, constraint satisfaction) — `rep0`.
 - Verify N=3,147 is what the code's spike sequence actually yields.
 
-**Phase 2 (STARTED 2026-06-21):** using the wiki's Q / spectral-gap / barrier-conductance /
-parallel-tempering machinery to *analyze* the codon sampler. The correlation analysis is filed in
-[`synthesis/codon-wiki-bridge.md`](synthesis/codon-wiki-bridge.md) — finding: no literal/predictive
-wiki→codon bridge survives (Q/ESS is a category error for fixed-weight SA→argmin); the one surviving lever
+**Phase 2 (STARTED 2026-06-21):** using the parent project's Q / spectral-gap / barrier-conductance /
+parallel-tempering methodology to *analyze* the codon sampler. The correlation analysis is filed in
+[`synthesis/codon-bridge.md`](synthesis/codon-bridge.md) — finding: no literal/predictive
+methodology→codon bridge survives (Q/ESS is a category error for fixed-weight SA→argmin); the one surviving lever
 is an empirical Ising sweep-budget ablation (`phase2/exp1-ising-sweep-ablation/`, verdict pending the run).
 Still out: production codon-opt extensions (mRNA secondary structure, CpG, UTR terms); building real p-dit
 hardware estimates beyond auditing the paper's.
 
-## Relation to the wiki (one-way, downstream)
+## Relation to the parent project (one-way, downstream)
 
-This sub-project is a **downstream child** of the Thermodynamic-Trainability wiki — exactly as the wiki is
+This sub-project is a **downstream child** of the parent methodology project — exactly as the parent project is
 downstream of its three parents. **Cross-references are one-way:** codon-optimization may reference the
-wiki's `synthesis/` and `experiments/` freely; **nothing in the wiki root references this sub-project.**
-The codon problem shares the wiki's *substrate* (block-Gibbs on sparse Ising/Potts graphs, simulated
+parent project's `synthesis/` and `experiments/` freely; **nothing in the parent-project root references this sub-project.**
+The codon problem shares the parent project's *substrate* (block-Gibbs on sparse Ising/Potts graphs, simulated
 annealing, mixing) but is **optimization/sampling at fixed weights**, not EBM/DTM *training* — so the Q
 ("trainability") spine applies only by analogy, to be examined in Phase 2.
 
 The paper's load-bearing self-citation `jelincic2025dtm` (= **arXiv:2510.23972**, the DTM paper) is already
-a wiki parent (`extropic-research`); we cite it by arXiv id and **defer parent-owned material** (the TSU
+an upstream source; we cite it by arXiv id and **defer parent-owned material** (the TSU
 energy model, THRML) to the parent rather than re-deriving.
 
 ## Ingest queue / roster

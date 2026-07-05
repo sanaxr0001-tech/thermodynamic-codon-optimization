@@ -1,6 +1,6 @@
 # `replication/` — Phase-1 experiments
 
-Mirrors the wiki's [`../../experiments/README.md`](../../experiments/README.md) convention, lightly.
+Mirrors the parent methodology project's `experiments/README.md` convention, lightly.
 
 ## Convention
 

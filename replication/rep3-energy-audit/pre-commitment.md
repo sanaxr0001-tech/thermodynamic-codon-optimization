@@ -33,6 +33,6 @@ exact identity not expected on different hardware).
 ## Honest ceiling
 
 **B-TSU never becomes `[reproduced]`** — there is no TSU to measure. The audit confirms the *arithmetic*
-and traces E_cell to its source; the claim's truth rests on the DTM hardware model (a wiki parent), which
+and traces E_cell to its source; the claim's truth rests on the DTM hardware model (an upstream source), which
 we defer to rather than re-validate. The headline 10⁵–10⁹× combines a `[reproduced]` GPU side with a
 `[model-audited]` TSU side — stated as such.

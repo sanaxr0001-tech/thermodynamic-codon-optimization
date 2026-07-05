@@ -2,31 +2,31 @@
 
 > **Standalone-repo note (2026-07-05).** This sub-project was **extracted from the `thermodynamic-codon`
 > monorepo into its own git repo** (`thermodynamic-codon-optimization`) via `git subtree split` — the 4
-> codon commits are preserved. The Thermodynamic-Trainability wiki it descends from is now **external**
-> (it remains in the origin monorepo). Every `../…` / `../../…` link to wiki-root material (`../CLAUDE.md`,
-> `../synthesis/`, `../experiments/`, `../03-literature/`, `../log.md`) is now a **provenance citation**,
-> not a navigable path — the same discipline the wiki itself adopted when it was extracted from the QML
+> codon commits are preserved. The parent methodology project it descends from is now **external**
+> (it remains in the origin monorepo). Every `../…` / `../../…` link to parent-project root material (the parent methodology project's
+> CLAUDE.md, synthesis, experiments, literature, and log notes) is now a **provenance citation**,
+> not a navigable path — the same discipline the parent project itself adopted when it was extracted from the QML
 > monorepo. Intra-repo links (within this repo) still resolve. Pre-extraction commit SHAs cited in
 > prose/`log.md` refer to the origin monorepo's history. `upstream/` (GPL-v3) was never tracked and did
 > not transfer — see the repo-local `.gitignore`.
 
-**This file defers to the (now external) root `../CLAUDE.md` of the Thermodynamic-Trainability wiki.**
-Everything there (claim-status discipline, append-only `log.md`, immutable `raw/`, **no `Co-Authored-By`
+**This file defers to the (now external) root CLAUDE.md of the parent methodology project.**
+Everything there (claim-status discipline, append-only `log.md`, immutable upstream sources, **no `Co-Authored-By`
 trailer**, one-way cross-references) applies here and is restated in the codon-specific sections below.
 
 ## What this sub-project is
 
-A **downstream child** of the Thermodynamic-Trainability wiki: it replicates and audits
+A **downstream child** of the parent methodology project: it replicates and audits
 arXiv:2606.17327 (codon optimization on thermodynamic hardware), then (Phase 2, deferred) applies the
-wiki's machinery to the codon sampler. It is **optimization/sampling at fixed weights**, not EBM/DTM
-*training* — so the wiki's `Q` spine applies only by analogy.
+parent project's methodology to the codon sampler. It is **optimization/sampling at fixed weights**, not EBM/DTM
+*training* — so the parent project's `Q` spine applies only by analogy.
 
 ## One-way cross-references (the binding rule)
 
-- This sub-project may reference the wiki's `../synthesis/`, `../experiments/`, `../03-literature/`
+- This sub-project may reference the parent project's synthesis, experiments, and literature notes
   freely (downstream → upstream).
-- **Never add a reference to `codon-optimization/` from any wiki-root file** (index.md, the spine,
-  parent-bridges, etc.). The wiki root does not know this child exists. Same discipline the wiki keeps
+- **Never add a reference to `codon-optimization/` from any parent-project root file** (index.md, the spine,
+  parent-bridges, etc.). The parent-project root does not know this child exists. Same discipline the parent project keeps
   toward its own parents.
 
 ## `upstream/` is third-party and gitignored
@@ -42,7 +42,7 @@ Defined in [`synthesis/claims-ledger.md`](synthesis/claims-ledger.md):
 / `[model-audited]` (rests on a model we can't measure — e.g. the TSU energy; never upgraded to
 `[reproduced]`) / `[discrepant]`·`[partial]` (mismatch — **surface it, don't bury it**).
 
-## Experiment convention (mirrors `../experiments/README.md`)
+## Experiment convention (mirrors the parent project's experiments notes)
 
 Per `replication/repN-*/`: a **`pre-commitment.md`** (predictions + pass criteria, written *before* the
 run) and a **`report.md`** (claim-precision: empirically-measured vs formula/arithmetic-confirmed; matched

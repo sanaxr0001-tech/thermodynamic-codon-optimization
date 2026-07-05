@@ -1,18 +1,18 @@
-# Codon ↔ wiki bridge — Phase-2 correlation analysis
+# Codon ↔ methodology bridge — Phase-2 correlation analysis
 
 **Status: STARTED (2026-06-21).** Phase 1 (replication) is filed (`claims-ledger.md`: the paper
-reproduces). This file answers the Phase-2 question — *is there a correlation between the parent wiki's
-machinery and the codon paper's algorithm such that a Gibbs-family algorithm change reaches the same
+reproduces). This file answers the Phase-2 question — *is there a correlation between the parent project's
+methodology and the codon paper's algorithm such that a Gibbs-family algorithm change reaches the same
 quality at lower energy than the paper claims?* — and ranks the one experiment worth running.
 
-**One-way discipline.** This file references the wiki's `../../synthesis/` & `../../experiments/`
-(downstream → upstream) and this sub-project's `../replication/` & `../phase2/`. **No wiki-root file
-references this child** (same discipline the wiki keeps toward its own parents). *(Post-extraction
-2026-07-05: this project is now a standalone repo, so the `../../` wiki links below are **external
-provenance citations**, not navigable paths — see [`../CLAUDE.md`](../CLAUDE.md).)*
+**One-way discipline.** This file references the parent project's synthesis and experiments notes
+(downstream → upstream) and this sub-project's `../replication/` & `../phase2/`. **No parent-project root file
+references this child** (same discipline the parent project keeps toward its own parents). *(Post-extraction
+2026-07-05: this project is now a standalone repo, so the `../../` parent-project links below are **external
+provenance citations**, not navigable paths — see the parent methodology project.)*
 
 **Method/provenance.** Built from a 22-agent analysis (parallel extraction of the codon paper math, the
-codon *code* ground-truth, the wiki machinery, and the wiki *experiment* findings → an 8-candidate
+codon *code* ground-truth, the parent project's methodology, and the parent project's *experiment* findings → an 8-candidate
 correlation map → two adversarial lenses per candidate [is the correlation real? is there real headroom
 on *this* problem?] → ranking). Every candidate was then re-checked against source files; the killer
 facts below carry verified locators.
@@ -21,13 +21,13 @@ facts below carry verified locators.
 
 ## Bottom line
 
-**No literal/predictive wiki→codon bridge survives; one narrow, independent, empirical absolute-energy
+**No literal/predictive methodology→codon bridge survives; one narrow, independent, empirical absolute-energy
 ablation does.** Of the 8 Gibbs-family candidates, **none is currently supported as a predictive codon
 bridge** — each was refuted, or is deferred/untested-on-codon, on ≥1 adversarial lens. The surviving lever
-is **not itself a wiki-machinery prediction** — it is a brute-force sweep-budget ablation of the Ising/DWE
+is **not itself a parent-project-methodology prediction** — it is a brute-force sweep-budget ablation of the Ising/DWE
 path, which emerged from the demolition of candidate #1. Three structural facts kill the headline hope:
 
-1. **Category error.** The wiki's `Q`/ESS/`γ` apparatus is about *estimation* (variance of a window-`K`
+1. **Category error.** The parent project's `Q`/ESS/`γ` apparatus is about *estimation* (variance of a window-`K`
    time-average) and *training* (a gradient SNR). The codon Ising/DWE run is **simulated annealing toward
    an argmin**: `SamplingSchedule(... n_samples=1 ...)` (`../upstream/ising/ising_model.py:322`), best chain
    = `argmin(final_energies)` (`../upstream/ising/ising_main.py:173-175`). The reported quality is the
@@ -43,12 +43,12 @@ path, which emerged from the demolition of candidate #1. Three structural facts 
    single reversible Gibbs kernel.
 
 2. **Ratio-invariance.** Codon energy `E = K·N·E_cell` is **linear in sweeps `K`**
-   (`../raw/supplement.tex:264`, `eq:ising-energy`), and *idealised* GPU FLOPs are linear in `K` too. A `K`-reducing
+   (the paper's supplement, arXiv:2606.17327, `eq:ising-energy`), and *idealised* GPU FLOPs are linear in `K` too. A `K`-reducing
    change divides **both** the chip and idealised-GPU energy by the same factor → the chip-vs-GPU
    **10⁵–10⁹× ratio is `K`-invariant** (exact for the chip + idealised-FLOP models; the *measured* GPU
    carries a non-`K`-linear overhead floor — see Both-targets (b)). That ratio is set by per-step hardware
    constants (`E_cell ≈ 1.3 fJ/spin/step` vs FLOPs/peak·TDP) × the ~4,600× idealised GA-vs-Potts FLOP
-   ratio (6×10⁹/1.3×10⁶, Table S2 `../raw/supplement.tex:322-326`; digest `../raw/paper-extraction.md:148`)
+   ratio (6×10⁹/1.3×10⁶, Table S2 (the paper's supplement, arXiv:2606.17327))
    — none of which any Gibbs-family change touches. **Every win here is
    absolute-energy, never ratio.**
 
@@ -62,7 +62,7 @@ path, which emerged from the demolition of candidate #1. Three structural facts 
 relative to an in-harness parity band (rep2 as cross-check)?* Energy is exactly linear in it, so if it is,
 a **measured** per-chain sweep cut is a real, immediate, GPU-measured absolute energy/FLOP reduction at
 zero quality cost (and a proportional model-audited chip reduction). Answered by **measurement (a
-brute-force ablation), not by the wiki formula** — see `../phase2/exp1-ising-sweep-ablation/`.
+brute-force ablation), not by the parent project's formula** — see `../phase2/exp1-ising-sweep-ablation/`.
 
 > **ANSWERED — YES, ~2× over-provisioned** (exp1, 2026-06-21; `conjectured`-measured, blind-verified).
 > Parity floor (per-chain final-energy mean within baseline σ AND best within ±0.5%, matched-seed, on 42 +
@@ -76,7 +76,7 @@ brute-force ablation), not by the wiki formula** — see `../phase2/exp1-ising-s
 
 ## Framing (what bridges literally per-rung, what only by analogy)
 
-The codon problem shares the wiki's **substrate** — block-Gibbs on a sparse Ising/Potts graph, simulated
+The codon problem shares the parent project's **substrate** — block-Gibbs on a sparse Ising/Potts graph, simulated
 annealing, mixing — but it is **optimization/sampling at fixed weights**, not EBM/DTM **training**. So:
 - **Mixing / spectral-gap / barrier machinery transfers literally _per frozen rung_** (each (β,P,λ) rung
   is a Gibbs kernel; the full schedule is time-inhomogeneous + state-dependent, so gap/conductance language
@@ -99,16 +99,16 @@ Scoped **hypotheses**, graded no stronger than their evidence — each is refute
 untested-on-codon. "Claimed → corrected" shows the over-claim the adversarial pass caught. The lone
 empirical residue (the ablation) is split out below; it is **not** a surviving bridge.
 
-| # | Candidate | Wiki quantity | Claimed → corrected | Killer fact (verified) |
+| # | Candidate | Parent-project quantity | Claimed → corrected | Killer fact (verified) |
 |---|-----------|---------------|---------------------|------------------------|
 | 1 | **ising-sweep-ablation** | ESS | literal/solid → **analogy/conjectured** | Category error: Ising is SA→argmin (`ising_model.py:322` `n_samples=1`; `ising_main.py:175` argmin) — no averaging window for ESS. **BUT** salvageable residue = brute-force sweep cut → **top pick** (recast as a *measured ablation*, not an ESS prediction). **RUN → exp1 (2026-06-21): ~2× over-provisioned, parity floor 1000 std / 2000 hard, `c=2.00×` all seeds; STD strong pass, HARD ≥2× cut; chip/idealised-GPU halve (exact), measured GPU 1.93×/1.94×.** |
 | 2 | budget-three-factor | budget-starvation | literal/solid → analogy/conjectured | Same category error: `n_samples=10` are *changing-target annealing rungs*, not geometric burn-in. **Fold into #1** as a per-rung allocation axis. |
-| 3 | schedule-gap-tuned | schedule | literal/conjectured → analogy | "Schedule" is not a wiki object; cited `../../experiments/exp18-pt-replica-feasibility/`,`exp19-hotter-top-first/` are PT-ladder placement (don't transfer to a single chain); needs a codon `γ(β)` measurement that doesn't exist; DWE is engineered P-independent + GC-smooth (Supp Note 1, S21). `../../experiments/exp5-gap-vs-multimodality/` shows `γ_eff` collapsing 1–2 orders at β≥2 but on a **bipartite RBM, not codon**, and "NOT PASSED (strict); mechanism confirmed". **Defer** (blocked on a measurement). |
-| 4 | cluster-wall-ising | cluster-moves | literal/conjectured → **not a wiki quantity** | DWE per-position chains are tiny (avg **2.47 spins**/pos, `claims-ledger.md`; K_max=6); a within-position O(K²)→O(K) wall-move *heuristically* caps at **~3.5× avg** (heuristic from the chain length, **not** a verified bound); the 2000× Potts-vs-Ising *sweep* gap is *global* L=1273 cost, not intra-position diffusion; Wolff/SW is sequential + needs host round-trips → not a TSU primitive. (No cluster impl in the repo/thrml; only a literature ref in `../upstream/ising/potts_to_ising.md`.) |
+| 3 | schedule-gap-tuned | schedule | literal/conjectured → analogy | "Schedule" is not a parent-project object; cited `../../experiments/exp18-pt-replica-feasibility/`,`exp19-hotter-top-first/` are PT-ladder placement (don't transfer to a single chain); needs a codon `γ(β)` measurement that doesn't exist; DWE is engineered P-independent + GC-smooth (Supp Note 1, S21). `../../experiments/exp5-gap-vs-multimodality/` shows `γ_eff` collapsing 1–2 orders at β≥2 but on a **bipartite RBM, not codon**, and "NOT PASSED (strict); mechanism confirmed". **Defer** (blocked on a measurement). |
+| 4 | cluster-wall-ising | cluster-moves | literal/conjectured → **not a parent-project quantity** | DWE per-position chains are tiny (avg **2.47 spins**/pos, `claims-ledger.md`; K_max=6); a within-position O(K²)→O(K) wall-move *heuristically* caps at **~3.5× avg** (heuristic from the chain length, **not** a verified bound); the 2000× Potts-vs-Ising *sweep* gap is *global* L=1273 cost, not intra-position diffusion; Wolff/SW is sequential + needs host round-trips → not a TSU primitive. (No cluster impl in the repo/thrml; only a literature ref in `../upstream/ising/potts_to_ising.md`.) |
 | 5 | pt-ising-hard | parallel-tempering | literal/**validated** → **untested on codon / deprioritized** | `validated` is false: reversible PT is `[conjectured]`; `../../experiments/exp14-operational-reread/`'s 2.42× is **compute-normalized, small-RBM (m=5), and "moves NO claim-status tag"** (exp14:27). **Cost model:** on a chip, energy ∝ total spin-flips = sweeps × R replicas × N × E_cell; exp14's speedup is **already work-normalized** (`speedup = T_O / (T_O*(PT)·work_PT)`, `work_PT≈1.5R`, exp14:28), so the energy/work-win threshold is compute-normalized speedup **> 1** (the 2.42× clears it on the small RBM) — **not** "> R" (that double-counts the replicas). PT is deprioritized **because its premise is untested/contradicted on codon, not by a break-even theorem**: the hard setting is plausibly w_GC-dominated (adaptive-GC *controller* stability, Supp Note 4), not deep competing-terms multimodality; the **cross-method** spread (1.70% hard vs 3.61% std, rep2) is between methods and **does not diagnose sampler metastability**. Mark **untested/deprioritized, not energy-refuted.** |
 | 6 | barrier-stuck-detect | barrier-conductance | literal/conjectured → analogy | **Energy-neutral by construction** (holds total `K` fixed). `../../experiments/exp7-barrier-conductance/` watershed is a **scoped existence demo on N≤14 RBM** (global Cheeger `γ≤2Φ̂` held on all 64 cells; 25/64 crossable) — not a scalable per-chain runtime detector, and adds host-side detection the chip model doesn't credit. Quality headroom is small: best-of-512 is only **~1.02% (std) / 0.81% (hard)** below the mean (240.54/243.01; 449.17/452.83). (The 0.26% sometimes quoted is the hard chain CoV 1.09/452.83, *not* the best-vs-mean gap.) |
-| 7 | width-vs-depth | ESS | literal/solid → refuted | **Energy-neutral by construction.** Chain CoV is small (≈0.24–0.35%, rep2 std/mean), which **does not prove a single basin** but gives **no positive evidence** of multimodal trapping → rugged-trapping premise **unsupported**; governing statistic is order-statistics, which has no wiki source. |
-| 8 | overrelax-potts | gamma | literal/conjectured → refuted | Potts `steps_per_sample` already 1 → **no per-rung sweep to compress** (only marginal rung-count reallocation, at 0.84 nJ); overrelaxation is absent from the wiki; ill-posed on an *unordered* categorical draw (no canonical detailed balance without an auxiliary Metropolis step → contradicts the "no extra FLOPs" claim). |
+| 7 | width-vs-depth | ESS | literal/solid → refuted | **Energy-neutral by construction.** Chain CoV is small (≈0.24–0.35%, rep2 std/mean), which **does not prove a single basin** but gives **no positive evidence** of multimodal trapping → rugged-trapping premise **unsupported**; governing statistic is order-statistics, which has no parent-project source. |
+| 8 | overrelax-potts | gamma | literal/conjectured → refuted | Potts `steps_per_sample` already 1 → **no per-rung sweep to compress** (only marginal rung-count reallocation, at 0.84 nJ); overrelaxation is absent from the parent project; ill-posed on an *unordered* categorical draw (no canonical detailed balance without an auxiliary Metropolis step → contradicts the "no extra FLOPs" claim). |
 
 ---
 

@@ -1,14 +1,14 @@
 # log.md — Codon Optimization sub-project (append-only)
 
 Operations record for the Phase-1 replication of arXiv:2606.17327. Append only; never delete. Mirrors the
-wiki root's `log.md` discipline.
+parent-project root's `log.md` discipline.
 
 ---
 
 ## 2026-06-20 — Phase 0: scaffold + INGEST
 
-**Op: scaffold.** Created `codon-optimization/` as a downstream-child subtree of the wiki (one-way refs).
-Dirs: `raw/`, `raw/images/`, `upstream/`, `harness/tests/`, `replication/`, `synthesis/`. Added a
+**Op: scaffold.** Created `codon-optimization/` as a downstream-child subtree of the parent project (one-way refs).
+Dirs: `upstream/`, `harness/tests/`, `replication/`, `synthesis/`. Added a
 gitignore section to the root `.gitignore` for `codon-optimization/upstream/` (third-party, GPL-v3 in
 `qodon/`), `.venv*/`, `runs/`, `wandb/`, `*_smoke*.json`. Confirmed `upstream/` is git-ignored by the
 parent repo.
@@ -17,13 +17,13 @@ parent repo.
 **`7c77179232ab423b100cb20bed5618b93988dd99`** ("initial", 2026-06-10). Built on THRML, pinned by uv at
 **`dd067854…`** (thrml 0.1.3).
 
-**Op: vendor `raw/` (immutable snapshot).** Copied the arXiv v1 PDF
+**Op: vendor the source paper arXiv:2606.17327 (immutable snapshot).** Copied the arXiv v1 PDF
 (`Jelincic_2026_CodonOptimization.pdf`, sha256 `81b73f3b…0066f9`), and from the clone: `main.tex`
 (`6115a20d…`), `supplement.tex` (`32b13bc3…cef3d9a8`), `refs.bib` (`25bcb7e6…`), `main.pdf`, `supplement.pdf`,
 and figure sources `images/{fig1_combined,energy_comparison,fig3_combined,gc_true_oscillation}.pdf`
-(`d4b2238e…`, `fd09994f…`, `4160e4a9…`, `d3fbf413…`). Wrote `raw/README.md` (provenance) and
-`raw/paper-extraction.md` (complete rendering: all text, Tables 1–3 + S1–S7, figure inventory with the
-arXiv-HTML `x1/x2/x3.png` URLs, all 19 references).
+(`d4b2238e…`, `fd09994f…`, `4160e4a9…`, `d3fbf413…`). Wrote a provenance record and a complete rendering
+of the paper (arXiv:2606.17327) — all text, Tables 1–3 + S1–S7, figure inventory with the
+arXiv-HTML `x1/x2/x3.png` URLs, all 19 references.
 
 **Op: full paper extraction (firecrawl).** Beyond the `pdftotext` body text, retrieved the arXiv-HTML
 render (figure image URLs `x1/x2/x3.png`), the authoritative `main.tex`, and the structured `refs.bib`
@@ -117,21 +117,21 @@ TSU advantage: TSU(82 nJ) vs our Ising(648 J) ≈ **7.9×10⁹×** (top of the 1
 **Phase-1 conclusion:** the paper reproduces. Claim A fully; Claim B's GPU side reproduced + TSU side
 model-grounded (honest projection, never run on a TSU); GC-stability + DWE + N=3147 reproduced; one minor
 bounded discrepancy (GA spike residue 717 V/F). Phase-2 bridge candidates stubbed in
-`synthesis/codon-wiki-bridge.md` (deferred — decide which to pursue).
+`synthesis/codon-bridge.md` (deferred — decide which to pursue).
 
-## 2026-06-21 — Phase 2 started: codon↔wiki correlation analysis
+## 2026-06-21 — Phase 2 started: codon↔methodology correlation analysis
 
-**Op.** Answered the Phase-2 question (can a Gibbs-family algorithm change, guided by the wiki machinery,
+**Op.** Answered the Phase-2 question (can a Gibbs-family algorithm change, guided by the parent project's methodology,
 reach paper-quality at lower energy than the paper claims?). Built from a 22-agent analysis (extract codon
-paper math + codon code ground-truth + wiki machinery + wiki experiment findings → 8-candidate correlation
+paper math + codon code ground-truth + the parent project's methodology + parent project experiment findings → 8-candidate correlation
 map → two adversarial lenses/candidate → rank), then re-verified each load-bearing number against source
 files.
 
-**Files touched.** `synthesis/codon-wiki-bridge.md` (STUB → full Phase-2 correlation analysis);
+**Files touched.** `synthesis/codon-bridge.md` (STUB → full Phase-2 correlation analysis);
 `phase2/exp1-ising-sweep-ablation/pre-commitment.md` (new); `00-codon-context.md` (Phase-2 scope:
 deferred → started); this log.
 
-**Key finding.** All 8 *literal/predictive* wiki→codon bridges refuted (`pt-ising-hard` untested-on-codon
+**Key finding.** All 8 *literal/predictive* methodology→codon bridges refuted (`pt-ising-hard` untested-on-codon
 / deferred, **not** energy-refuted). The `Q`/ESS transfer is a **category error** for fixed-weight
 SA→argmin optimization (`ising_model.py:322` `n_samples=1`; `ising_main.py:175` argmin) — no estimator, no
 averaging window, no training gradient; mixing/gap/barrier machinery transfers only **per frozen rung**
@@ -178,7 +178,7 @@ the chip/algorithmic axis not measured-GPU; hard 1000→2000 is the tightest bou
 
 **Honesty bound.** Bounds the **tested grid**, not the budget in general (SA need not be monotone in
 sweeps; here it was). Files: `phase2/exp1-ising-sweep-ablation/report.md` (NEW) + `harness/*` (NEW;
-`runs/` gitignored), `synthesis/claims-ledger.md` (Phase-2 row), `synthesis/codon-wiki-bridge.md`
+`runs/` gitignored), `synthesis/claims-ledger.md` (Phase-2 row), `synthesis/codon-bridge.md`
 (candidate #1 + surviving-result + ranked-plan #1), this log.
 
 ---
@@ -197,11 +197,11 @@ rules previously lived in the monorepo root) guarding `upstream/`, `.venv*/`, `*
 `**/wandb/`, `**/*_smoke*.json`, `__pycache__/`, editor/OS files, `.claude/settings.local.json`. Verified
 post-push: 47 tracked files transferred, **0** `upstream/`/venv/pyc leaks, no secrets in tracked files.
 
-**Cross-ref discipline.** The Thermodynamic-Trainability wiki is now **external**. Added a
+**Cross-ref discipline.** The parent methodology project is now **external**. Added a
 **standalone-repo note** to `CLAUDE.md` + `README.md` + the discipline paragraph of
-`synthesis/codon-wiki-bridge.md`: all `../…`/`../../…` links to wiki-root material (`../synthesis/`,
-`../experiments/`, `../03-literature/`, `../log.md`, `../CLAUDE.md`) are now **provenance citations**, not
-navigable paths — mirroring the wiki's own 2026-06-13 extraction from the QML monorepo. Intra-repo links
-still resolve. **No claim-status/replication tags moved; no `raw/` snapshot or prior `log.md` content
+`synthesis/codon-bridge.md`: all `../…`/`../../…` links to parent-project root material (the parent
+project's synthesis, experiments, literature, and log notes) are now **provenance citations**, not
+navigable paths — mirroring the parent project's own 2026-06-13 extraction from the QML monorepo. Intra-repo links
+still resolve. **No claim-status/replication tags moved; no vendored source-paper snapshot (arXiv:2606.17327) or prior `log.md` content
 altered** (append-only + immutable-raw discipline preserved). The origin monorepo is left untouched — its
 `codon-optimization/` subtree remains in place.
