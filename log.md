@@ -169,3 +169,23 @@ mirroring the parent's minimal runnable quick-start. No code moved; no tags/repo
 **Also fixed a stale status line:** `README.md`'s closing line said "Phase 1 in progress", contradicted
 by this file's own 2026-06-21 entry and `synthesis/claims-ledger.md` (both say Phase 1 is complete and
 the paper reproduces). Corrected to match.
+
+---
+
+## 2026-07-27 — README rewrite: lead with the verdict
+
+**Op: front-load the headline result.** The prior README buried the actual finding (Phase 1 complete,
+paper reproduces) below "Start here"/"What this is" framing — a visitor had to click through to
+`synthesis/claims-ledger.md` to learn the study concluded anything. Restructured to match the parent
+project's density: a `## Verdict` blockquote + a 3-row results table right after the scope line (quality
+parity 6/6 cells within ±0.1%; energy advantage GPU-side reproduced ≈8×10⁹×, TSU-side model-audited;
+GC-controller stability reproduced), all cited to `synthesis/claims-ledger.md`. Pulled the
+replication-status tag vocabulary (`[reproduced]` / `[model-audited]` / `[discrepant]` / `[partial]` /
+`[paper-claim]`) up from the ledger into its own README section, mirroring the parent's own
+outcome-vocabulary table so the README is self-contained.
+
+No numbers re-derived here — every figure in the new `Verdict` table and vocabulary section is quoted
+directly from the existing `synthesis/claims-ledger.md` (itself unmodified) and `log.md`'s 2026-06-21
+entry. `Layout`/`Quick start`/`Provenance` kept as fixed on 2026-07-27 (see above); folded the old
+top-of-file "Start here" list into a `Further reading` section near the bottom now that the verdict
+does the job of a hook.
