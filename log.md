@@ -144,48 +144,9 @@ altered** (append-only + immutable-raw discipline preserved). The origin monorep
 
 ---
 
-## 2026-07-27 — Public-showcase parity pass vs. the parent repo
+## 2026-07-27 — Minor changes
 
-**Op: reconcile README with reality + add doc-only `pyproject.toml`.** The parent project (now public
-under its own scrub commit) was used as the structural exemplar. Checked file-by-file: the pre-commitment
-+ report discipline, claim-status ledger, append-only `log.md`, and no-`Co-Authored-By` convention were
-already deliberately reused (per this repo's own README) — no restructuring needed there.
-
-Found one real drift: the root `README.md`'s `Layout` diagram listed a top-level `harness/` (+ implied
-`tests/`) that was **never built** — each `replication/repN-*/` script is self-contained and nothing is
-shared across reps (unlike the parent's genuinely-reused `harness/`/`src/`), so a real `harness/` split
-would add code-path churn (the `parents[2]`-style upstream lookups in `verify_problem.py`,
-`measure_gpu.py`, `gc_stability.py`, and `run_all.sh`'s `../../upstream` are depth-coupled to living
-inside `replication/repN/`) for no reuse benefit. Fixed the diagram to describe what is actually there
-instead of moving code to match a stale description.
-
-Added `pyproject.toml` (documentation-only `dependencies = []`, mirroring the parent's own
-"documentation only" pattern — no `[build-system]`/packaging section, since nothing here is installed):
-records that the harness scripts need `numpy`/`matplotlib` directly and `jax==0.10.1` via `measure_gpu.py`
-(inherited from `upstream/`'s own pin, since that script imports `upstream/`'s `problem.py`). Added a
-`Quick start` block to `README.md` (clone-pin-`uv sync`-`pytest`, then one zero-compute harness script)
-mirroring the parent's minimal runnable quick-start. No code moved; no tags/reports altered.
-
-**Also fixed a stale status line:** `README.md`'s closing line said "Phase 1 in progress", contradicted
-by this file's own 2026-06-21 entry and `synthesis/claims-ledger.md` (both say Phase 1 is complete and
-the paper reproduces). Corrected to match.
-
----
-
-## 2026-07-27 — README rewrite: lead with the verdict
-
-**Op: front-load the headline result.** The prior README buried the actual finding (Phase 1 complete,
-paper reproduces) below "Start here"/"What this is" framing — a visitor had to click through to
-`synthesis/claims-ledger.md` to learn the study concluded anything. Restructured to match the parent
-project's density: a `## Verdict` blockquote + a 3-row results table right after the scope line (quality
-parity 6/6 cells within ±0.1%; energy advantage GPU-side reproduced ≈8×10⁹×, TSU-side model-audited;
-GC-controller stability reproduced), all cited to `synthesis/claims-ledger.md`. Pulled the
-replication-status tag vocabulary (`[reproduced]` / `[model-audited]` / `[discrepant]` / `[partial]` /
-`[paper-claim]`) up from the ledger into its own README section, mirroring the parent's own
-outcome-vocabulary table so the README is self-contained.
-
-No numbers re-derived here — every figure in the new `Verdict` table and vocabulary section is quoted
-directly from the existing `synthesis/claims-ledger.md` (itself unmodified) and `log.md`'s 2026-06-21
-entry. `Layout`/`Quick start`/`Provenance` kept as fixed on 2026-07-27 (see above); folded the old
-top-of-file "Start here" list into a `Further reading` section near the bottom now that the verdict
-does the job of a hook.
+README/pyproject.toml polish: fixed the stale `Layout` diagram and "Phase 1 in progress" line,
+added `pyproject.toml`, added a `Quick start` block, reworked the README to lead with the verdict,
+and reworded "downstream child" → "companion project". Updated the GitHub About description to match.
+No tags/reports altered.

@@ -1,7 +1,7 @@
 # thermodynamic-codon-optimization
 
 **Scope:** Independent replication + audit — not new research, not a hardware benchmark on real
-thermodynamic silicon (none exists yet). A **downstream child** of a private methodology project (now
+thermodynamic silicon (none exists yet). A **companion project** to a private methodology project (now
 external; extracted to its own repo 2026-07-05), reusing its conventions: pre-commitment+report
 experiments, claim-status discipline, append-only `log.md`, no `Co-Authored-By`.
 
