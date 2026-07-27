@@ -27,12 +27,31 @@ audits **Jelinčič & Walker, *Energy-efficient Codon Optimization on Thermodyna
 codon-optimization/
 ├── 00-codon-context.md     central question + scope
 ├── log.md                  append-only ops record
+├── pyproject.toml          documentation-only deps (nothing here is packaged/installed)
 ├── upstream/               GITIGNORED clone of codon_opt @ 7c77179 (GPL-v3 in qodon/; not committed)
-├── harness/                OUR code: thin run wrappers, energy-audit, plotting (+ tests/)
-├── replication/            rep0..rep4 (pre-commitment.md + report.md each)
+├── replication/            rep0..rep4 — each a self-contained repN-slug/: pre-commitment.md +
+│                           report.md + its own thin runner/analysis script(s) (no shared package;
+│                           nothing here is reused across reps, so there's no separate harness/)
 └── synthesis/
     └── claims-ledger.md    paper claims → status tags
 ```
+
+## Quick start
+
+```bash
+# Clone the pinned upstream (third-party, GPL-v3 in qodon/ — never vendored, see .gitignore)
+git clone https://github.com/extropic-ai/codon_opt upstream
+cd upstream && git checkout 7c77179232ab423b100cb20bed5618b93988dd99 && uv sync
+
+# Validate the encoding/sampler machinery via upstream's own test suite (rep0)
+uv run --extra dev pytest tests/ -q
+
+# Reproduce a zero-compute result — no GPU, no upstream/ import needed
+cd .. && python replication/rep3-energy-audit/energy_audit.py
+```
+
+See [`replication/README.md`](replication/README.md) for the full rep0–rep4 roster, tier order, and
+what each script needs on top of the above.
 
 ## Provenance
 
@@ -41,4 +60,4 @@ codon-optimization/
 - **DTM parent:** the energy model traces to arXiv:2510.23972 (App. E) — an upstream source; deferred to, not
   re-derived.
 
-Status: **Phase 1 in progress** (see `log.md` and the claims ledger).
+Status: **Phase 1 complete** — the paper reproduces (see `log.md` and [`synthesis/claims-ledger.md`](synthesis/claims-ledger.md)).

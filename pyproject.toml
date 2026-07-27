@@ -1,0 +1,15 @@
+[project]
+name = "thermodynamic-codon-optimization"
+version = "0.1.0"
+description = "Independent replication + audit of Jelincic & Walker, Energy-efficient Codon Optimization on Thermodynamic Hardware (arXiv:2606.17327)"
+requires-python = ">=3.13"
+
+# This repo has no owned Python package — replication/repN-*/*.py are thin, self-contained
+# runner/analysis scripts (not a library), so nothing here is built or installed.
+# Deps below are for documentation only; the actual pinned env lives in upstream/
+# (uv-managed, gitignored, codon_opt @ 7c77179 — see README.md Provenance).
+#
+#   numpy, matplotlib   — used directly by the harness scripts (rep2/rep3/rep4 analysis + plots)
+#   jax==0.10.1         — measure_gpu.py only; it imports upstream's problem.py/script_utils.py,
+#                         so it must run with upstream/ on sys.path and inherits upstream's own pin
+dependencies = []
